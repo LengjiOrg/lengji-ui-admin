@@ -1,0 +1,92 @@
+variables:
+  NPM_CACHE_DIR: '${CI_PROJECT_DIR}/.npm'
+  NODE_IMAGE: lengji.com/deepcloud-node20-ssh:1.1
+
+stages:
+  - install
+  - build
+  - deployDev
+  - deployProd
+
+# 安装依赖 - Docker 执行器适配
+install:
+  stage: install
+  tags: [gitlab-runner-docker-frontend]
+  image: $NODE_IMAGE # 指定 Docker 镜像
+  only: [dev, prod]
+  cache:
+    key:
+      files:
+        - package-lock.json
+      prefix: 'node-modules-${CI_COMMIT_REF_SLUG}'
+    paths:
+      - node_modules
+      - ${NPM_CACHE_DIR}
+    policy: pull-push
+  script: |
+    echo "依赖安装 | 缓存键: $CACHE_KEY"
+    npm config set cache ${NPM_CACHE_DIR} --global
+    npm config set registry https://registry.npmmirror.com
+    npm ci --cache ${NPM_CACHE_DIR} --prefer-offline
+  after_script:
+    - find ${NPM_CACHE_DIR} -mtime +7 -delete # 自动清理旧缓存
+
+# 构建阶段 - 移除兜底安装（依赖由 install 阶段保障）
+build_project:
+  stage: build
+  tags: [gitlab-runner-docker-frontend]
+  image: $NODE_IMAGE # 保持镜像一致性 [6]
+  only: [dev, prod]
+  cache:
+    key:
+      files:
+        - package-lock.json
+      prefix: 'node-modules-${CI_COMMIT_REF_SLUG}'
+    paths:
+      - node_modules
+    policy: pull # 只读缓存
+  dependencies: [install]
+  script:
+    - echo "构建阶段 | 使用缓存依赖"
+    - rm -rf dist
+    - npm run build:${CI_COMMIT_BRANCH}
+  artifacts:
+    paths: [dist/]
+    expire_in: 7 days
+
+# 部署阶段 - 使用 rsync 增量同步（避免全量覆盖）
+deployDev:
+  stage: deployDev
+  tags: [gitlab-runner-docker-frontend]
+  image: $NODE_IMAGE # 轻量级部署镜像
+  only: [dev]
+  environment:
+    name: dev
+    url: http://$DEV_SERVER_IP
+  before_script:
+    - mkdir -p ~/.ssh
+    - echo "$DEV_SSH_PRIVATE_KEY" > ~/.ssh/ci-deploy-key
+    - chmod 600 ~/.ssh/ci-deploy-key
+    - ssh-keyscan $DEV_SERVER_IP >> ~/.ssh/known_hosts
+  script:
+    - echo "增量同步到 Dev 环境..."
+    - rsync -avz -e "ssh -i ~/.ssh/ci-deploy-key -o StrictHostKeyChecking=no" dist/* root@$DEV_SERVER_IP:/deepcloud/nginx/html/ # 增量部署
+#   stage: deployProd
+#   tags:
+#     - deployProd
+#   only:
+#     # 规定仅在prod分支提交时才触发此阶段
+#     - prod
+#   environment:
+#     name: prod
+#     url: http://$PROD_SERVER_IP
+#   before_script:
+#     - mkdir -p ~/.ssh
+#     - echo "$PROD_SSH_PRIVATE_KEY" > ~/.ssh/ci-deploy-key
+#     - chmod 600 ~/.ssh/ci-deploy-key
+#     - ssh-keyscan $PROD_SERVER_IP >> ~/.ssh/known_hosts
+#   script:
+#     - echo "start deploy prod"
+#     - scp -i ~/.ssh/ci-deploy-key -r dist/* root@$PROD_SERVER_IP:/data/yudao/nginx/html/
+#     - echo "deploy Prod successfully"
+#   when: manual

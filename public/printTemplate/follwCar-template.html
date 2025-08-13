@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>跟车单打印模板</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Helvetica Neue', Helvetica, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', '微软雅黑', Arial, sans-serif;
+      background: white;
+      margin: 0;
+      padding: 0;
+    }
+    div{
+      font-weight: bold;
+    }
+
+    .print-container {
+      position: relative;
+      width: 794px;
+      height: 559px;
+      background-color: #ffffff;
+      margin: 0;
+      overflow: hidden;
+      page-break-after: always;
+      page-break-inside: avoid;
+    }
+
+    .element {
+      position: absolute;
+      box-sizing: border-box;
+    }
+
+    .text-element {
+      width: 100%;
+      height: 100%;
+      word-wrap: break-word;
+      overflow: hidden;
+      padding: 2px;
+      white-space: pre-wrap;
+      line-height: 1.2;
+    }
+
+    .image-element {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .qrcode-element {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f5f5f5;
+      border: 1px solid #e4e7ed;
+    }
+
+    .qrcode-placeholder {
+      font-size: 12px;
+      color: #909399;
+      text-align: center;
+    }
+
+    .shape-element {
+      width: 100%;
+      height: 100%;
+    }
+
+    .rectangle {
+      width: 100%;
+      height: 100%;
+    }
+
+    .table-element {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .table-element table {
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+    }
+
+    .table-element td {
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+    }
+
+    /* 打印样式 */
+    @media print {
+      body {
+        margin: 0;
+        padding: 0;
+        background: white;
+      }
+
+      .print-container {
+        width: 100%;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .element {
+        position: absolute !important;
+      }
+
+      .text-element {
+        white-space: pre-wrap !important;
+        word-wrap: break-word !important;
+      }
+
+      /* 分页控制 */
+      .page-break {
+        page-break-before: always;
+      }
+
+      /* 确保表格在打印时正确分页 */
+      table {
+        page-break-inside: auto;
+      }
+
+      tr {
+        page-break-inside: avoid;
+        page-break-after: auto;
+      }
+
+      /* 强制每个print-container分页 */
+      .print-container {
+        page-break-after: always !important;
+        page-break-inside: avoid !important;
+        height: 100vh !important;
+        margin-bottom: 0 !important;
+      }
+
+      /* 最后一个容器不分页 */
+      .print-container:last-child {
+        page-break-after: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <% if (Array.isArray(data)) { %>
+    <% data.forEach(function(pageData, pageIndex) { %>
+      <div class="print-container">
+        <div class="element" style="
+                left: 19px;
+                top: 20px;
+                width: 751px;
+                max-height: 550px;
+                transform: none;
+            ">
+          <div class="table-element">
+            <table style="
+        width: 100%;
+        height: 100%;
+        border-collapse: collapse;
+        font-size: 14px;
+        color: #000000;
+      ">
+              <tbody>
+                <tr>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #f0f0f0;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 50px;
+        height: 26px;
+      " colspan="6" rowspan="1"><%= pageData.deliverName %> 顺序<%= pageData.no %> 跟车单(萝卜、豆角) </td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #f0f0f0;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="2" rowspan="1"><%= pageData.date %></td>
+                </tr>
+                <tr>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">车号</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">店名</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">萝卜</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">豆角</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">生产签名</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">司机签名</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">门店签名</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">备注</td>
+                </tr>
+                
+                <% pageData.stores.forEach(function(store, index) { %>
+                <tr>
+                  <% if (index === 0) { %>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: <%= pageData.stores.length * 26 %>px;
+      " colspan="1" rowspan="<%= pageData.stores.length %>"><%= pageData.carNo || '' %></td>
+                  <% } %>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= store.storeName %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= store.luoNum || '' %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= store.douNum || '' %></td>
+                  <% if (index === 0) { %>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: <%= pageData.stores.length * 26 %>px;
+      " colspan="1" rowspan="<%= pageData.stores.length %>"><%= pageData.productionSignature || '' %></td>
+                  <% } %>
+                  <% if (index === 0) { %>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: <%= pageData.stores.length * 26 %>px;
+      " colspan="1" rowspan="<%= pageData.stores.length %>"><%= pageData.driverSignature || '' %></td>
+                  <% } %>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= store.storeSignature || '' %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= store.remarks || '' %></td>
+                </tr>
+                <% }); %>
+                
+                <tr>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1">合计</td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= pageData.storeNum %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= pageData.totalLuoNum || '' %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"><%= pageData.totalDouNum || '' %></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"></td>
+                  <td style="
+        border: 1px solid #000000;
+        padding: 5px 7px;
+        background-color: #ffffff;
+        text-align: left;
+        vertical-align: top;
+        word-wrap: break-word;
+        overflow: hidden;
+        white-space: pre-wrap;
+        line-height: 1.2;
+        width: 100px;
+        height: 26px;
+      " colspan="1" rowspan="1"></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    <% }); %>
+  <% } else { %>
+    <!-- 单个对象的处理 -->
+    <div class="print-container">
+      <div class="element" style="
+              left: 19px;
+              top: 5px;
+              width: 751px;
+              height: 550px;
+              transform: none;
+          ">
+        <div class="table-element">
+          <table style="
+      width: 100%;
+      height: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: #000000;
+    ">
+            <tbody>
+              <tr>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #f0f0f0;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 50px;
+      height: 26px;
+    " colspan="6" rowspan="1"><%= data.deliverName %> 顺序<%= data.no %> 跟车单(萝卜、豆角) </td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #f0f0f0;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="2" rowspan="1"><%= data.date %></td>
+              </tr>
+              <tr>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">车号</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">店名</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">萝卜</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">豆角</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">生产签名</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">司机签名</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">门店签名</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">备注</td>
+              </tr>
+              
+              <% data.stores.forEach(function(store, index) { %>
+              <tr>
+                <% if (index === 0) { %>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: <%= data.stores.length * 26 %>px;
+    " colspan="1" rowspan="<%= data.stores.length %>"><%= data.carNo || '' %></td>
+                <% } %>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= store.storeName %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= store.luoNum || '' %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= store.douNum || '' %></td>
+                <% if (index === 0) { %>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: <%= data.stores.length * 26 %>px;
+    " colspan="1" rowspan="<%= data.stores.length %>"><%= data.productionSignature || '' %></td>
+                <% } %>
+                <% if (index === 0) { %>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: <%= data.stores.length * 26 %>px;
+    " colspan="1" rowspan="<%= data.stores.length %>"><%= data.driverSignature || '' %></td>
+                <% } %>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= store.storeSignature || '' %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= store.remarks || '' %></td>
+              </tr>
+              <% }); %>
+              
+              <tr>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1">合计</td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= data.storeNum %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= data.totalLuoNum || '' %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"><%= data.totalDouNum || '' %></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"></td>
+                <td style="
+      border: 1px solid #000000;
+      padding: 5px 7px;
+      background-color: #ffffff;
+      text-align: left;
+      vertical-align: top;
+      word-wrap: break-word;
+      overflow: hidden;
+      white-space: pre-wrap;
+      line-height: 1.2;
+      width: 100px;
+      height: 26px;
+    " colspan="1" rowspan="1"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  <% } %>
+</body>
+
+</html>
